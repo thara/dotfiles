@@ -46,6 +46,10 @@ mise dot apply --prune --dry-run  # Preview what will be removed
 mise dot apply --prune
 ```
 
+mise keeps one deployment record per user. When other repositories (such as
+agent-config) also deploy with mise, `--prune` removes their links too. Check
+the dry-run output and, in that case, delete the stale links by hand instead.
+
 For existing Stow installations, use the migration script below before applying.
 The old Stow Make targets have been removed. The migration guide records the
 commands used before their removal.
@@ -82,7 +86,7 @@ Run `make action_lint` to check GitHub Actions workflows. This requires
 
 - `mise.toml`: common dotfile deployment groups.
 - `mise.macos.toml`: macOS-only groups, enabled by `.miserc.toml`.
-- `shell/`, `vim/`, `git/`, `config/`, `bin/`, `macos/`, `agents/`, `mise/`: files to deploy under your home directory.
+- `shell/`, `vim/`, `git/`, `config/`, `bin/`, `macos/`, `mise/`: files to deploy under your home directory.
 - `mise/.config/mise/mise.toml`: global mise settings and future tool versions;
   bootstrap links this file to `~/.config/mise/mise.toml`.
 - `etc/`: supporting files, not deployed by bootstrap.

@@ -6,7 +6,7 @@ from pathlib import Path
 
 expected = {"shell", "vim", "git", "config", "bin", "mise"}
 if sys.platform == "darwin":
-    expected.update({"macos", "agents"})
+    expected.add("macos")
 elif sys.platform != "linux":
     raise SystemExit(f"Unsupported platform: {sys.platform}")
 
