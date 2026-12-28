@@ -30,3 +30,7 @@ install:
 .PHONY: fmt
 fmt:
 	@shfmt -i 2 -w .
+
+.PHONY: lint
+lint:
+	@shfmt -f=0 . | xargs -0 shellcheck
