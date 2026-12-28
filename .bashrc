@@ -1,5 +1,6 @@
 export LANG=C
 
+export PATH=$HOME/bin:$PATH
 export PATH=/usr/local/bin:$PATH
 
 # no limit
@@ -15,56 +16,19 @@ export TERM=xterm-256color
 
 # update history in real time
 shopt -s histappend
+
+PROMPT_DIRTRIM=2
+PS1='\[\e[90m\][\t]\[\e[0m\] \[\e[32m\]\u\[\e[0m\]:\[\e[34m\]\W\[\e[0m\]\$ '
 PROMPT_COMMAND="history -a;$PROMPT_COMMAND"
 
-[ -f ~/.bashrc.etc ] && source ~/.bashrc.etc
-[ -f ~/.bashrc.local ] && source ~/.bashrc.local
-
-if [ -d ~/.bashrc.d ]; then
-  for rc in ~/.bashrc.d/*; do
-    if [ -f "$rc" ]; then
-      . "$rc"
+if [ -d "$HOME/.bashrc.d" ]; then
+  for rc in "$HOME/.bashrc.d"/*.sh; do
+    if [ -r "$rc" ]; then
+        . "$rc"
     fi
   done
+  unset rc
 fi
-
-function fzf-select-session {
-  local selected_dir=$(ghq list | fzf-tmux --query "$LBUFFER" --preview "bat --color=always --style=header,grid --line-range :80 $(ghq root)/{}/README.*")
-  echo $selected_dir
-  if [ -n "$selected_dir" ]; then
-    local project_path=$(ghq root)/${selected_dir}
-    if [[ ! -z ${TMUX} ]]; then
-      local name=${selected_dir##*/}
-      local session=${name//./-}
-      tmux new-session -d -c $project_path -s $session 2> /dev/null
-      tmux switch-client -t $session 2> /dev/null
-    else
-      cd $project_path
-    fi
-  fi
-}
-
-bind -m vi-command -x '"\C-o":fzf-select-session'
-
-function fzf-select-repos {
-  local selected_dir=$(ghq list | fzf-tmux --query "$LBUFFER" --preview "bat --color=always --style=header,grid --line-range :80 $(ghq root)/{}/README.*")
-  if [ -n "$selected_dir" ]; then
-    cd $(ghq root)/${selected_dir}
-  fi
-}
-
-bind -m vi-command -x '"\C-[":fzf-select-repos'
-
-function fzf-git-fixup {
-  local commit_hash=$(git log --pretty=format:'%h - %s' --abbrev-commit | fzf --height 40% --reverse --ansi | awk '{print $1}')
-  if [ -n "$commit_hash" ]; then
-    git commit --fixup $commit_hash
-  else
-    echo "No commit selected"
-  fi
-}
-
-bind -m vi-command -x '"\C-f":fzf-git-fixup'
 
 function get_os {
   case "$(uname | awk '{print tolower($0)}')" in
@@ -83,3 +47,16 @@ if [ -n "$(get_os)" ]; then
 fi
 
 bind -m vi-insert '"\C-x\C-e": edit-and-execute-command'
+
+if command -v fzf &> /dev/null; then
+  bind -m vi-command -x '"\C-o":fzf-select-session'
+  bind -m vi-insert -x '"\C-o":fzf-select-session'
+  bind -m vi-command -x '"\C-[":fzf-select-repos'
+  bind -m vi-command -x '"\C-f":fzf-git-fixup'
+fi
+
+[ -f ~/.bashrc.local ] && source ~/.bashrc.local
+
+alias bk='bookmark.sh'
+alias ls='ls -G'
+alias ll='ls -alFh'
