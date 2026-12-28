@@ -1,17 +1,17 @@
 SHELL := /bin/bash
 
 DOTFILES_ROOT := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
-export DOTFILES_ROOT
-MISE ?= mise
+DOTFILES := .bashrc .bashrc.etc .bashrc.osx .inputrc .gitconfig .vimrc .vim
 
-.DEFAULT_GOAL := bootstrap
+.PHONY: list
+list:
+	@$(foreach val, $(DOTFILES), /bin/ls -dF $(val);)
+	@$(foreach val, $(BINFILES), /bin/ls -dF ./bin/$(val);)
 
-.PHONY: bootstrap bootstrap-dry-run
-bootstrap: ## Deploy dotfiles with mise
-	$(MISE) -C "$(DOTFILES_ROOT)" bootstrap --only dotfiles
-
-bootstrap-dry-run: ## Preview dotfile changes without applying them
-	$(MISE) -C "$(DOTFILES_ROOT)" bootstrap --dry-run --only dotfiles
+.PHONY: link
+link:
+	@$(foreach val, $(DOTFILES), ln -sfnv $(abspath $(val)) $(HOME)/$(val);)
+	@ln -sfnv $(DOTFILES_ROOT) $(HOME)/dotfiles
 
 .PHONY: action_lint
 action_lint:

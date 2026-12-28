@@ -16,18 +16,18 @@ Session.vim
 *.aux
 *.elc
 
-vim/.vim/bundle/
-vim/.vim/.netrwhist
+.vim/bundle/
+.vim/.netrwhist
 
 .emacs.d/auto-save-list
 .luarocks/.luarocks
 .luarocks/lib
 .luarocks/share
 
-vim/.vim/*
-!vim/.vim/cheatsheet.md
-!vim/.vim/ftplugin
-!vim/.vim/syntax
+.vim/*
+!.vim/cheatsheet.md
+!.vim/ftplugin
+!.vim/syntax
 
 /mise.local.toml
 /mise.*.local.toml
