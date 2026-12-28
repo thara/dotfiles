@@ -12,9 +12,15 @@ export FZF_ALT_C_OPTS="--preview 'tree -C {} | head -200'"
 
 eval "$(fzf --bash)"
 
+function _fzf-ghq-select {
+  ghq list | fzf-tmux \
+    --query "$LBUFFER" \
+    --preview "bat --color=always --style=header,grid --line-range :80 $(ghq root)/{}/README.*"
+}
+
 function fzf-select-session {
   local selected_dir
-  selected_dir=$(ghq list | fzf-tmux --query "$LBUFFER" --preview "bat --color=always --style=header,grid --line-range :80 $(ghq root)/{}/README.*")
+  selected_dir=$(_fzf-ghq-select)
   echo "$selected_dir"
   if [ -n "$selected_dir" ]; then
     local project_path
@@ -32,7 +38,7 @@ function fzf-select-session {
 
 function fzf-select-repos {
   local selected_dir
-  selected_dir=$(ghq list | fzf-tmux --query "$LBUFFER" --preview "bat --color=always --style=header,grid --line-range :80 $(ghq root)/{}/README.*")
+  selected_dir=$(_fzf-ghq-select)
   if [ -n "$selected_dir" ]; then
     cd "$(ghq root)/${selected_dir}"
   fi
