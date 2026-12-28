@@ -1,5 +1,5 @@
 # https://github.com/junegunn/fzf
-command -v fzf &> /dev/null || return
+command -v fzf &>/dev/null || return
 
 export FZF_DEFAULT_COMMAND='fd --type f --hidden'
 export FZF_DEFAULT_OPTS='--border'
@@ -20,8 +20,8 @@ function fzf-select-session {
     if [[ ! -z ${TMUX} ]]; then
       local name=${selected_dir##*/}
       local session=${name//./-}
-      tmux new-session -d -c $project_path -s $session 2> /dev/null
-      tmux switch-client -t $session 2> /dev/null
+      tmux new-session -d -c $project_path -s $session 2>/dev/null
+      tmux switch-client -t $session 2>/dev/null
     else
       cd $project_path
     fi

@@ -22,3 +22,11 @@ link:
 ifeq ($(shell uname -s),Darwin)
 	@$(foreach val, $(MACOS_FILES), ln -sfnv $(abspath macos/$(val)) $(HOME)/$(val) || exit 1;)
 endif
+
+.PHONY: install
+install:
+	@mise install
+
+.PHONY: fmt
+fmt:
+	@shfmt -i 2 -w .
