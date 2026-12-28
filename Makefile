@@ -19,9 +19,3 @@ link:
 ifeq ($(shell uname -s),Darwin)
 	@$(foreach val, $(MACOS_FILES), ln -sfnv $(abspath macos/$(val)) $(HOME)/$(val) || exit 1;)
 endif
-
-.PHONY: action_lint
-action_lint:
-	@actionlint
-	@pinact run --verify
-	@ghalint run
