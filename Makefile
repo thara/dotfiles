@@ -35,3 +35,9 @@ fmt:
 lint:
 	@shfmt -i 2 -d .
 	@shfmt -f=0 . | xargs -0 shellcheck
+	@arbitre
+	@pinact run --check
+
+.PHONY: fix
+fix:
+	@pinact run
