@@ -111,6 +111,70 @@ checksum = "sha256:b40ab0ae55c505963e365f271a8d3846efbc170aa17f2607f13df610a9aeb
 url = "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_darwin_arm64.tar.gz"
 url_api = "https://api.github.com/repos/gitleaks/gitleaks/releases/assets/378332059"
 
+[[tools.gron]]
+version = "0.7.1"
+backend = "aqua:tomnomnom/gron"
+specifiers = ["0.7.1"]
+
+[tools.gron."platforms.linux-arm64"]
+checksum = "sha256:5d1d4764723a0f768d9ddef0685a052f564c8bbf5e475382342faf4224a07d80"
+url = "https://github.com/tomnomnom/gron/releases/download/v0.7.1/gron-linux-arm64-0.7.1.tgz"
+url_api = "https://api.github.com/repos/tomnomnom/gron/releases/assets/62461400"
+
+[tools.gron."platforms.linux-x64"]
+checksum = "sha256:ca0335826b02b044fa05d7e951521e45c6ced1c381a73ed5803450088e18bf22"
+url = "https://github.com/tomnomnom/gron/releases/download/v0.7.1/gron-linux-amd64-0.7.1.tgz"
+url_api = "https://api.github.com/repos/tomnomnom/gron/releases/assets/62461393"
+
+[tools.gron."platforms.macos-arm64"]
+checksum = "blake3:d0ec934ac34382118e158afd461835374a298c81217e8c73b11920449e64390b"
+url = "https://github.com/tomnomnom/gron/releases/download/v0.7.1/gron-darwin-arm64-0.7.1.tgz"
+url_api = "https://api.github.com/repos/tomnomnom/gron/releases/assets/62461399"
+
+[[tools.jc]]
+version = "1.26.3"
+backend = "aqua:kellyjonbrazil/jc"
+specifiers = ["1.26.3"]
+
+[tools.jc."platforms.linux-arm64"]
+checksum = "sha256:4848c646b450f66b75a57546ebc837c850c16f3d5ffe8b8938a6f9eaf615a71c"
+checksum_source = "mise-versions"
+url = "https://github.com/kellyjonbrazil/jc/releases/download/v1.26.3/jc-1.26.3-linux-aarch64.tar.gz"
+url_api = "https://api.github.com/repos/kellyjonbrazil/jc/releases/assets/806747141"
+
+[tools.jc."platforms.linux-x64"]
+checksum = "sha256:6892ec1b4facd7be076ee5677931d6df05afa7f6d00019e4ead6111785375654"
+checksum_source = "mise-versions"
+url = "https://github.com/kellyjonbrazil/jc/releases/download/v1.26.3/jc-1.26.3-linux-x86_64.tar.gz"
+url_api = "https://api.github.com/repos/kellyjonbrazil/jc/releases/assets/806747309"
+
+[tools.jc."platforms.macos-arm64"]
+checksum = "sha256:207b4a5cc6432dc44ea9e6052f4960c3a43193862832ab8f9582c0981cdf2bb0"
+url = "https://github.com/kellyjonbrazil/jc/releases/download/v1.26.3/jc-1.26.3-darwin-aarch64.tar.gz"
+url_api = "https://api.github.com/repos/kellyjonbrazil/jc/releases/assets/806746663"
+
+[[tools.jd]]
+version = "2.5.1"
+backend = "aqua:josephburnett/jd"
+specifiers = ["2.5.1"]
+
+[tools.jd."platforms.linux-arm64"]
+checksum = "sha256:a9c7323a67f4a2f16f5ee8f0d88c6eba948595a6bf22eb8594ff0f5627fca9f5"
+checksum_source = "mise-versions"
+url = "https://github.com/josephburnett/jd/releases/download/v2.5.1/jd-arm64-linux"
+url_api = "https://api.github.com/repos/josephburnett/jd/releases/assets/911802913"
+
+[tools.jd."platforms.linux-x64"]
+checksum = "sha256:9e249675f3ee9e2f04dc8ca3d82418ad8d0f2af3994139c6f482b6c9365fbb04"
+checksum_source = "mise-versions"
+url = "https://github.com/josephburnett/jd/releases/download/v2.5.1/jd-amd64-linux"
+url_api = "https://api.github.com/repos/josephburnett/jd/releases/assets/911802911"
+
+[tools.jd."platforms.macos-arm64"]
+checksum = "sha256:e4d125862ae8c83ab9412f15e45d0fca28a3aa3efdea9ad390f7c5c8449687b9"
+url = "https://github.com/josephburnett/jd/releases/download/v2.5.1/jd-arm64-darwin"
+url_api = "https://api.github.com/repos/josephburnett/jd/releases/assets/911802915"
+
 [[tools.pinact]]
 version = "5.0.2"
 backend = "aqua:suzuki-shunsuke/pinact"
