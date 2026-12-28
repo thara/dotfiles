@@ -4,7 +4,7 @@ DOTFILES_ROOT := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
 DOTFILES := .bashrc .bashrc.d .bashrc.osx .inputrc .gitconfig .vimrc .vim
 
 BINFILES := bookmark.sh clgrep rb
-CONFIG_FILES := .bat.conf .ctags .gemrc .ghci .rbrc .ripgreprc .starship .tmux.conf
+CONFIG_FILES := .bat.conf .ctags .gemrc .ghci .rbrc .ripgreprc .tmux.conf
 GIT_FILES := .gitattributes_global .gitignore_global .gitmessage.txt
 MACOS_FILES := .hammerspoon .luarocks
 XDG_CONFIG_FILES := mise
