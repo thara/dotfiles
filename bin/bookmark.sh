@@ -18,7 +18,8 @@ bookmark_add() {
   [ -z "$title" ] && title="$url"
 
   mkdir -p "$(dirname "$BOOKMARK_FILE")"
-  local today=$(date +%Y-%m-%d)
+  local today
+  today=$(date +%Y-%m-%d)
 
   if ! grep -q "^## $today$" "$BOOKMARK_FILE" 2>/dev/null; then
     echo -e "\n## $today" >>"$BOOKMARK_FILE"
