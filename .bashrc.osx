@@ -1,3 +1,5 @@
+export PATH="/opt/homebrew/bin:$PATH"
+
 export COCOAPODS_DISABLE_STATS=1
 
 function alias_gnu_command {

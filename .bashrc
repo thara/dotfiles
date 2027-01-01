@@ -21,15 +21,6 @@ PROMPT_DIRTRIM=2
 PS1='\[\e[90m\][\t]\[\e[0m\] \[\e[32m\]\u\[\e[0m\]:\[\e[34m\]\W\[\e[0m\]\$ '
 PROMPT_COMMAND="history -a;$PROMPT_COMMAND"
 
-if [ -d "$HOME/.bashrc.d" ]; then
-  for rc in "$HOME/.bashrc.d"/*.sh; do
-    if [ -r "$rc" ]; then
-        . "$rc"
-    fi
-  done
-  unset rc
-fi
-
 function get_os {
   case "$(uname | awk '{print tolower($0)}')" in
       *'linux'*)  echo 'linux'   ;;
@@ -44,6 +35,15 @@ if [ -n "$(get_os)" ]; then
   if [ -f "$f" ]; then
     source "$f"
   fi
+fi
+
+if [ -d "$HOME/.bashrc.d" ]; then
+  for rc in "$HOME/.bashrc.d"/*.sh; do
+    if [ -r "$rc" ]; then
+        . "$rc"
+    fi
+  done
+  unset rc
 fi
 
 bind -m vi-insert '"\C-x\C-e": edit-and-execute-command'
