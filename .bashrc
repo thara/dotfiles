@@ -1,4 +1,5 @@
 export LANG=C
+export LC_CTYPE=en_US.UTF-8
 
 export PATH=$HOME/bin:$PATH
 export PATH=/usr/local/bin:$PATH
